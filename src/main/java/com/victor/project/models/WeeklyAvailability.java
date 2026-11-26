@@ -31,6 +31,13 @@ public class WeeklyAvailability {
 	private LocalTime startTime;
 	
 	@NotNull
+	private LocalTime defaultLunchStart;
+	
+	// Set default value at 45 minutes
+	private Integer lunchDurationMinutes;
+	
+	
+	@NotNull
 	private LocalTime endTime;
 	
 	
