@@ -40,7 +40,10 @@ public class Groomer {
 	@OneToMany
 	private Set<DailyShiftLog> dailyShiftLog;
 	
-	@OneToMany(cascade =CascadeType.ALL, mappedBy = "groomer")
+
+//	QUESTION: Do we need to set max size for to 7 to make the week
+//	TODO: Change orphaneRemoval - just testing it.
+	@OneToMany(cascade =CascadeType.ALL, mappedBy = "groomer", orphanRemoval = false )
 	private Set<WeeklyAvailability> weeklyAvailability;
 	
 

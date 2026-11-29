@@ -4,9 +4,8 @@ import java.math.BigDecimal;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.TextStyle;
+import java.time.LocalTime;
 import java.util.HashSet;
-import java.util.Locale;
 import java.util.Set;
 
 import org.springframework.boot.CommandLineRunner;
@@ -45,22 +44,11 @@ public class DataSeeder implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		Long custSize= customerRepository.count();
-		if (custSize <= 0) {
-
-			
-			WeeklyAvailability weekly = new WeeklyAvailability();
+		
 	
-			Set<WeeklyAvailability> bundle = new HashSet<WeeklyAvailability>();
-			for(int i = 1; i <= 7; i++) {
-				DayOfWeek test = DayOfWeek.of(i);
-				weekly.setDayOfWeek(test);
-				weekly.setStartTime(null);
-				
-			}
-			
-			
-			
+		 Long custSize= customerRepository.count();
+
+			if (custSize <= 0) {			
 			
 			Address firstAddy = new Address("Candy", "Lane", "CandyCity", "CandyKingdom");
 
@@ -70,6 +58,14 @@ public class DataSeeder implements CommandLineRunner {
 			firstPet.setDateOfBirth(LocalDate.parse("2017-01-28"));
 			firstPet.setRabiesVacExperation(LocalDate.parse("2027-06-01"));
 			firstPet.setWeight(14);
+			
+				//Create Groomer
+		Groomer firstGroomer = new Groomer();
+		firstGroomer.setFirstName("Kristina");
+		firstGroomer.setLastName("Smith");
+		firstGroomer.setPhoneNumber("1112223333");
+		firstGroomer.setHireDate(LocalDate.now());
+		firstGroomer.setStatus(true);
 
 			// Create demo groomingPackage
 			GroomingPackage firstPackage = new GroomingPackage();
@@ -89,12 +85,6 @@ public class DataSeeder implements CommandLineRunner {
 			Set<Pet> petSet = new HashSet<>();
 			petSet.add(firstPet);
 			
-			//Create Groomer
-			Groomer firstGroomer = new Groomer();
-			firstGroomer.setFirstName("Kristina");
-			firstGroomer.setLastName("Smith");
-			firstGroomer.setPhoneNumber("1112223333");
-			firstGroomer.setHireDate(LocalDate.now());
 			
 			//Create First Appointment	
 			Appointment firstAppointment = new Appointment();
@@ -111,17 +101,50 @@ public class DataSeeder implements CommandLineRunner {
 //			secondAppointment.setGroomingPackage(secondPackage);
 			secondAppointment.setLocalDateTime(LocalDateTime.now());
 			
+
+
+		Set<WeeklyAvailability> bundle = new HashSet<WeeklyAvailability>();
+		//Set up FirstGroomer availability 		
+		
+		for(int i = 1; i <= 7; i++) {
+			WeeklyAvailability weekly = new WeeklyAvailability();
+			DayOfWeek day = DayOfWeek.of(i);
+			weekly.setDayOfWeek(day);
+			weekly.setStartTime(LocalTime.of(9, 15));
+			weekly.setDefaultLunchStart(LocalTime.of(13, 15));
+			weekly.setEndTime(LocalTime.of(6, 0));
+			
+			System.out.println("Finished creating Weekly bundle");
+			bundle.add(weekly);
+		}
+		
+		
+		firstGroomer.setWeeklyAvailability(bundle);
+		groomerRepository.save(firstGroomer);
+		
+		Set<WeeklyAvailability> test = firstGroomer.getWeeklyAvailability();
+		DayOfWeek practice = firstAppointment.getLocalDateTime().getDayOfWeek();
+		
+		//	Find the day matching with groomers availability 
+		for(WeeklyAvailability weekly :test) {
+			if (weekly.getDayOfWeek() == practice) {
+		        System.out.println("The days match!");
+		        // Find if the time is after the start time, 
+		    }
+		}
+		test.contains(practice);
 			firstCustomer.setPets(petSet);
 			firstPet.setCustomer(firstCustomer);
 			
-//			customerRepository.save(firstCustomer);
-//			groomerRepository.save(firstGroomer);
-//			groomingPackageRepository.save(firstPackage);
-//			groomingPackageRepository.save(secondPackage);
-//			appointmentRepository.save(firstAppointment);
-//			appointmentRepository.save(secondAppointment);
+			customerRepository.save(firstCustomer);
+			groomerRepository.save(firstGroomer);
+			groomingPackageRepository.save(firstPackage);
+			groomingPackageRepository.save(secondPackage);
+			appointmentRepository.save(firstAppointment);
+			appointmentRepository.save(secondAppointment);
 			
 		}
+		
 
 	}
 
