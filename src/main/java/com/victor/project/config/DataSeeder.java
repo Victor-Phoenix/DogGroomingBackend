@@ -23,7 +23,7 @@ import com.victor.project.repository.CustomerRepository;
 import com.victor.project.repository.GroomerRepository;
 import com.victor.project.repository.GroomingPackageRepository;
 import com.victor.project.repository.PetRepository;
-
+import com.victor.project.models.AppointmentEnum;
 @Component
 public class DataSeeder implements CommandLineRunner {
 
@@ -125,32 +125,9 @@ public class DataSeeder implements CommandLineRunner {
 			firstGroomer.setWeeklyAvailability(bundle);
 			groomerRepository.save(firstGroomer);
 
-			Set<WeeklyAvailability> test = firstGroomer.getWeeklyAvailability();
-			DayOfWeek practice = firstAppointment.getLocalDateTime().getDayOfWeek();
-
-			// Find the day matching with groomers availability
-			for (WeeklyAvailability groomerSchdule : test) {
-				/* TODO Check if groomer, pet, and customer exists first				
-				* Use new method in AppointmentRepository to check if already existing appointment
-				* TODO Create a LocalDateTime from DayOfWeek and localTime to check if date is in between */
-				appointmentRepository.findByGroomer_IdAndLocalDateTimeBetweenAndAppointmentStatusNot(firstGroomer.getId(), test, null)
-				if (groomerSchdule.getDayOfWeek() == practice) {
-					System.out.println("The days match!");
-					LocalTime time = LocalTime.of(9, 30);
-					// This is for after we get working time
-					// LocalTime time = firstAppointment.getLocalDateTime().toLocalTime();
-					if (time.isAfter(groomerSchdule.getStartTime()) && time.isBefore(groomerSchdule.getEndTime())) {
-						//TODO: check to see if groomer has another appointment that same time and day. 
-						
-						System.out.println("Client Booking Time is Valid");
-						// Check if pet given is owned by customer 
-						if(firstCustomer.getId().equals(firstPet.getCustomer().getId())) {
-							System.out.println("Customer owns pet");
-						}
-					}
-				}
-			}
-			test.contains(practice);
+			
+			
+//			test.contains(practice);
 //			groomingPackageRepository.save(firstPackage);
 //			groomingPackageRepository.save(secondPackage);
 //			appointmentRepository.save(firstAppointment);
